@@ -50,6 +50,10 @@
   .rejilla .vacio { cursor:default; }
   .rejilla .reel::after { content:""; position:absolute; top:8px; right:8px; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; filter:drop-shadow(0 0 2px rgba(0,0,0,.5)); }
   .modal video { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; background:#000; }
+  /* pantalla completa: el reel entero (9:16), ajustado a cualquier pantalla */
+  .modal video:fullscreen, .modal video:-webkit-full-screen { width:100vw !important; height:100vh !important; max-width:none; aspect-ratio:auto !important; object-fit:contain !important; background:#000; }
+  .modal video::backdrop { background:#000; }
+  .btn-completa { display:block; margin:6px 12px 0; font:inherit; font-size:13px; font-weight:700; background:#16304f; color:#fff; border:0; border-radius:6px; padding:7px 10px; cursor:pointer; }
   .historias { display:flex; gap:12px; flex-wrap:wrap; }
   .historias a { display:block; width:150px; }
   .historias img { width:150px; border-radius:8px; display:block; box-shadow:0 4px 14px rgba(0,0,0,.15); }
@@ -119,7 +123,7 @@
     <div class="modal" id="m7">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video7" src="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_sin_voz.mp4" poster="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/portada.jpg" muted loop playsinline controls preload="metadata"></video><div style="display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px"><a href="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_sin_voz.mp4" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Sin voz</a><a href="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_voz_alvaro.mp4" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Álvaro</a><a href="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_voz_ximena.mp4" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Ximena</a></div>
+      <video id="video7" src="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_sin_voz.mp4" poster="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button><div style="display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px"><a href="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_sin_voz.mp4" data-voz="sin_voz" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Sin voz</a><a href="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_voz_alvaro.mp4" data-voz="voz_alvaro" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Álvaro</a><a href="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_voz_ximena.mp4" data-voz="voz_ximena" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Ximena</a></div>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t7"></span></div>
     </div>
     <div class="modal" id="m6">
@@ -132,7 +136,7 @@
     <div class="modal" id="m4">
       <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
       <div class="cab"><img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
-      <video id="video4" src="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_sin_voz.mp4" poster="publicaciones/2027-01-07_Reel_Autonomo_o_SL/portada.jpg" muted loop playsinline controls preload="metadata"></video><div style="display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px"><a href="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_sin_voz.mp4" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Sin voz</a><a href="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_voz_alvaro.mp4" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Álvaro</a><a href="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_voz_ximena.mp4" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Ximena</a></div>
+      <video id="video4" src="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_sin_voz.mp4" poster="publicaciones/2027-01-07_Reel_Autonomo_o_SL/portada.jpg" muted loop playsinline controls preload="metadata"></video><button class="btn-completa" type="button">Pantalla completa</button><div style="display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px"><a href="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_sin_voz.mp4" data-voz="sin_voz" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Sin voz</a><a href="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_voz_alvaro.mp4" data-voz="voz_alvaro" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Álvaro</a><a href="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_voz_ximena.mp4" data-voz="voz_ximena" target="_blank" style="font-size:13px;font-weight:700;background:#2a5183;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none">Voz de Ximena</a></div>
       <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t4"></span></div>
     </div>
     <div class="modal" id="m1">
@@ -275,6 +279,10 @@ Cada caso tiene sus números. Escríbenos “SL” por mensaje y los hacemos con
 </div>
 <script>
   document.querySelectorAll('[data-de]').forEach(d => d.textContent = document.getElementById(d.dataset.de).innerText);
+  // pantalla completa que se ajusta a la pantalla (en iPhone usa el reproductor del sistema)
+  function completa(v){ if (v.requestFullscreen) v.requestFullscreen(); else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); v.play(); }
+  document.addEventListener('click', e => { const b = e.target.closest('.btn-completa'); if (b) completa(b.previousElementSibling.tagName === 'VIDEO' ? b.previousElementSibling : b.parentNode.querySelector('video')); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-voz]'); if (!a) return; e.preventDefault(); const v = a.closest('.modal').querySelector('video'); v.src = a.getAttribute('href'); v.muted = !a.dataset.voz.startsWith('voz'); v.currentTime = 0; v.play(); a.parentNode.querySelectorAll('a').forEach(x => x.style.background = '#2a5183'); a.style.background = '#16304f'; });
   document.querySelectorAll('.rejilla [data-post]').forEach(c => c.addEventListener('click', () => {
     const m = document.getElementById('m' + c.dataset.post.slice(1)); m.classList.add('abierto'); const v = m.querySelector('video'); if (v) v.play().catch(() => {});
   }));
