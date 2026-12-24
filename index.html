@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Así quedaría el Instagram de Flores Montoya</title>
+<style>
+  :root { --azul:#2A5183; --oscuro:#16304F; --tinta:#111; --gris:#737373; --linea:#dbdbdb; --enlace:#00376b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--tinta); background:#eef1f5; }
+  .pagina { max-width:1120px; margin:0 auto; padding:28px 20px 50px; display:flex; gap:40px; align-items:flex-start; flex-wrap:wrap; }
+  .lado { flex:1; min-width:300px; }
+  .lado h1 { font-size:24px; color:var(--oscuro); margin:0 0 6px; }
+  .lado p { color:#4b5563; margin:0 0 12px; }
+  .lado h2 { font-size:17px; color:var(--azul); margin:24px 0 8px; }
+  .versiones { display:flex; gap:10px; flex-wrap:wrap; }
+  .versiones button { border:2px solid transparent; padding:0; background:none; cursor:pointer; border-radius:8px; overflow:hidden; width:96px; text-align:center; font:inherit; font-size:13px; color:#333; }
+  .versiones button img { width:96px; height:120px; object-fit:cover; display:block; }
+  .versiones button span { display:block; padding:4px 0; background:#fff; }
+  .versiones button.activa { border-color:var(--azul); }
+  .estado { background:#fff6e0; padding:10px 14px; margin:12px 0; font-size:14px; }
+  pre { background:#fff; padding:12px 14px; font:14px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; white-space:pre-wrap; border:1px solid var(--linea); margin:6px 0 8px; }
+  .copiar { font:inherit; font-size:13px; padding:5px 12px; border:1px solid var(--azul); color:var(--azul); background:#fff; border-radius:6px; cursor:pointer; }
+  .copiar.ok { background:var(--azul); color:#fff; }
+
+  .movil { width:390px; max-width:100%; background:#fff; border:10px solid #1b1b1b; border-radius:44px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.18); position:relative; }
+  .barra { display:flex; justify-content:center; font-weight:700; font-size:16px; padding:14px 0 8px; }
+  .cabecera { display:flex; align-items:center; gap:22px; padding:6px 16px 10px; }
+  .cabecera img { width:86px; height:86px; border-radius:50%; }
+  .cifras { display:flex; gap:18px; text-align:center; }
+  .cifras b { display:block; font-size:16px; }
+  .cifras span { font-size:13px; }
+  .bio { padding:0 16px; font-size:14px; }
+  .bio .cat { color:var(--gris); }
+  .bio .dir, .bio .web { color:var(--enlace); }
+  .botones { display:flex; gap:6px; padding:12px 16px; }
+  .botones div { flex:1; text-align:center; background:#efefef; border-radius:8px; padding:7px 0; font-weight:600; font-size:13px; }
+  .botones div.seguir { background:#0074d9; color:#fff; }
+  .destacadas { display:flex; gap:14px; padding:4px 16px 12px; }
+  .destacadas div { text-align:center; font-size:11px; }
+  .destacadas i { display:block; width:58px; height:58px; border-radius:50%; border:1px solid var(--linea); background:var(--oscuro) center/60% no-repeat; margin-bottom:4px; }
+  .pestanas { display:flex; border-top:1px solid var(--linea); }
+  .pestanas div { flex:1; text-align:center; padding:9px 0; font-size:12px; color:var(--gris); }
+  .pestanas div.on { color:#000; border-top:1px solid #000; margin-top:-1px; }
+  .rejilla { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+  .rejilla div { aspect-ratio:3/4; background:#f2f2f2; position:relative; cursor:pointer; overflow:hidden; }
+  .rejilla img { width:100%; height:100%; object-fit:cover; display:block; }
+  .rejilla .multi::after { content:""; position:absolute; top:7px; right:7px; width:14px; height:14px; border:2px solid #fff; border-radius:3px; box-shadow:3px -3px 0 -1px rgba(255,255,255,.9); }
+  .rejilla .vacio { cursor:default; }
+  .rejilla .reel::after { content:""; position:absolute; top:8px; right:8px; border-style:solid; border-width:8px 0 8px 13px; border-color:transparent transparent transparent #fff; filter:drop-shadow(0 0 2px rgba(0,0,0,.5)); }
+  .modal video { width:100%; aspect-ratio:4/5; object-fit:cover; display:block; background:#000; }
+  .historias { display:flex; gap:12px; flex-wrap:wrap; }
+  .historias a { display:block; width:150px; }
+  .historias img { width:150px; border-radius:8px; display:block; box-shadow:0 4px 14px rgba(0,0,0,.15); }
+  .historias span { display:block; font-size:13px; color:#3f4652; margin-top:4px; }
+  .nota-fuente { font-size:13px; color:#3f4652; }
+
+  .modal { display:none; position:absolute; inset:0; background:#fff; z-index:5; overflow-y:auto; }
+  .modal.abierto { display:block; }
+  .modal .top { display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid #f0f0f0; }
+  .modal .top button { border:none; background:none; font-size:15px; color:var(--azul); cursor:pointer; padding:0; }
+  .modal .cab { display:flex; align-items:center; gap:10px; padding:10px 14px; }
+  .modal .cab img { width:32px; height:32px; border-radius:50%; }
+  .modal .cab b { font-size:13px; display:block; }
+  .modal .cab span { font-size:11px; color:var(--gris); }
+  .car { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .car::-webkit-scrollbar { display:none; }
+  .car img { width:100%; flex:0 0 100%; scroll-snap-align:start; display:block; }
+  .puntos { display:flex; justify-content:center; gap:5px; padding:9px 0 2px; }
+  .puntos i { width:6px; height:6px; border-radius:50%; background:#c7c7c7; }
+  .puntos i.on { background:#0095f6; }
+  .pie { padding:6px 14px 20px; font-size:14px; white-space:pre-wrap; }
+  .visor { display:none; position:fixed; inset:0; background:rgba(10,20,35,.88); z-index:50; align-items:center; justify-content:center; flex-direction:column; gap:14px; padding:20px; }
+  .visor.abierto { display:flex; }
+  .visor img { max-height:82vh; max-width:92vw; box-shadow:0 20px 50px rgba(0,0,0,.5); }
+  .visor .barra-visor { display:flex; gap:10px; align-items:center; color:#fff; font-size:15px; }
+  .visor button { font:inherit; font-size:14px; padding:7px 14px; border-radius:8px; border:1px solid #fff; background:transparent; color:#fff; cursor:pointer; }
+  .visor button.prin { background:#fff; color:#16304F; }
+  pre.editable { cursor:text; }
+  pre.editable:focus { outline:2px solid #2A5183; outline-offset:2px; background:#fff; }
+  .aviso-editar { background:#e8f0fb; padding:10px 14px; font-size:14px; margin:10px 0 0; }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <div class="movil" id="movil">
+    <div class="barra">floresmontoya_asesores</div>
+    <div class="cabecera">
+      <img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt="">
+      <div class="cifras">
+        <div><b>5</b><span>publicaciones</span></div>
+        <div><b>0</b><span>seguidores</span></div>
+        <div><b>0</b><span>seguidos</span></div>
+      </div>
+    </div>
+    <div class="bio">
+      <b>Flores Montoya Asesores y Abogados</b><br>
+      <span class="cat">Asesoría</span><br>
+      ⚖️ Asesores y abogados en Garrucha<br>
+      📊 Fiscal, laboral y subvenciones<br>
+      🏠 Herencias y compraventas<br>
+      🚗 Transferencias y trámites DGT<br>
+      <span class="dir">Calle Valdivia, 2, Garrucha, Spain 04630</span><br>
+      <span class="web">🔗 floresmontoya.es y 1 más</span>
+    </div>
+    <div class="botones"><div class="seguir">Seguir</div><div>Mensaje</div><div>Llamar</div></div>
+    <div class="pestanas"><div class="on">Publicaciones</div><div>Reels</div><div>Etiquetas</div></div>
+    <div class="rejilla">
+      <div class="reel" data-post="p4"><img src="publicaciones/2027-01-07_Reel_Autonomo_o_SL/portada_cuadricula.jpg" alt=""></div>
+      <div class="reel" data-post="p7"><img src="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/portada_cuadricula.jpg" alt=""></div>
+      <div class="multi" data-post="p6"><img src="publicaciones/2026-12-29_Carrusel_Cuotas_Autonomos_2027/imagen_1.jpg" alt=""></div>
+      <div class="multi" data-post="p2"><img src="publicaciones/Publicadas/2026-12-24_2_Carrusel_Presentacion/imagen_1.jpg" alt=""></div>
+      <div data-post="p1"><img id="miniatura1" src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_f.jpg" alt=""></div>
+      <div class="vacio"></div>
+    </div>
+
+    <div class="modal" id="m7">
+      <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
+      <div class="cab"><img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <video id="video7" src="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/reel_sin_voz.mp4" poster="publicaciones/2026-12-30_Reel_Salario_Minimo_2027/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t7"></span></div>
+    </div>
+    <div class="modal" id="m6">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="car" id="car6"><img src="publicaciones/2026-12-29_Carrusel_Cuotas_Autonomos_2027/imagen_1.jpg" alt=""><img src="publicaciones/2026-12-29_Carrusel_Cuotas_Autonomos_2027/imagen_2.jpg" alt=""><img src="publicaciones/2026-12-29_Carrusel_Cuotas_Autonomos_2027/imagen_3.jpg" alt=""><img src="publicaciones/2026-12-29_Carrusel_Cuotas_Autonomos_2027/imagen_4.jpg" alt=""></div>
+      <div class="puntos" id="puntos6"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t6"></span></div>
+    </div>
+    <div class="modal" id="m4">
+      <div class="top"><button data-cerrar>Volver</button><b>Reels</b></div>
+      <div class="cab"><img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <video id="video4" src="publicaciones/2027-01-07_Reel_Autonomo_o_SL/reel_sin_voz.mp4" poster="publicaciones/2027-01-07_Reel_Autonomo_o_SL/portada.jpg" muted loop playsinline controls preload="metadata"></video>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t4"></span></div>
+    </div>
+    <div class="modal" id="m1">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <img id="grande1" src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_f.jpg" alt="" style="width:100%;display:block">
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t1"></span></div>
+    </div>
+    <div class="modal" id="m2">
+      <div class="top"><button data-cerrar>Volver</button><b>Publicaciones</b></div>
+      <div class="cab"><img src="publicaciones/Publicadas/00_Foto_de_perfil/perfil.jpg" alt=""><div><b>floresmontoya_asesores</b><span>Garrucha</span></div></div>
+      <div class="car" id="car"><img src="publicaciones/Publicadas/2026-12-24_2_Carrusel_Presentacion/imagen_1.jpg" alt=""><img src="publicaciones/Publicadas/2026-12-24_2_Carrusel_Presentacion/imagen_2.jpg" alt=""><img src="publicaciones/Publicadas/2026-12-24_2_Carrusel_Presentacion/imagen_3.jpg" alt=""><img src="publicaciones/Publicadas/2026-12-24_2_Carrusel_Presentacion/imagen_4.jpg" alt=""></div>
+      <div class="puntos" id="puntos"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="pie"><b>floresmontoya_asesores</b> <span data-de="t2"></span></div>
+    </div>
+  </div>
+
+  <div class="lado">
+    <h1>Así quedaría el Instagram</h1>
+    <p>Vista del perfil con las 5 primeras publicaciones (carruseles de 4 imágenes como máximo) y las historias. Pulsa cada miniatura para abrirla; el carrusel se desliza. Los reels se ven en formato 4:5, igual que en el feed de Instagram; cuando alguien los abre en la pestaña de Reels ocupan toda la pantalla.</p>
+    <p class="enlaces-doc" style="margin:0 0 10px"><a href="calendario.html" style="color:#2A5183;font-weight:600">Calendario de publicaciones</a> &nbsp;|&nbsp; <a href="inspiracion.html" style="color:#2A5183;font-weight:600">Inspiración y temas</a></p>
+    <div class="estado">Borradores pendientes del visto bueno del despacho. Todavía no se ha publicado nada.</div>
+    <div class="aviso-editar"><b>Los textos se pueden cambiar:</b> haz clic dentro de cualquier texto y escribe. El móvil se actualiza al momento y los cambios se guardan en este navegador. <button class="copiar" id="descargar">Descargar todos los textos</button></div>
+
+    <h2>Calendario propuesto (revisado el 22-12-2026)</h2>
+    <p>Ordenado según las novedades que acaban de salir en el BOE y los plazos de Hacienda de enero.</p>
+<pre style="white-space:pre-wrap">Jueves 17-12     Estreno: foto de perfil y bienvenida (publicadas)
+Martes 22-12     Historia en vídeo “Gordo de Navidad” (día del sorteo)
+Jueves 24-12     Carrusel de presentación (publicado) + historias “La DGT está parada” (urgente)
+Martes 29-12     Carrusel “Tu cuota de autónomo en 2027” + historias “Verifactu se vuelve a aplazar”
+Miércoles 30-12  Reel “Salario mínimo 2027”
+Jueves 31-12     Historia “Feliz 2027”
+Jueves 7-01      Reel “¿Autónomo o SL?”</pre>
+    <p class="nota-fuente">El calendario de cada semana está en <a href="calendario.html">Calendario de publicaciones</a>.</p>
+
+    <h2>1.ª publicación: elige la imagen de bienvenida</h2>
+    <p>Pulsa una para verla en grande; desde ahí puedes pasar a la siguiente o verla en el perfil.</p>
+    <div class="versiones">
+      <button data-v="f" class="activa"><img src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_f.jpg" alt=""><span>A. Fondo del logo</span></button>
+      <button data-v="e"><img src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_e.jpg" alt=""><span>B. Aro blanco</span></button>
+      <button data-v="a"><img src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_a.jpg" alt=""><span>C. Aro amarillo</span></button>
+      <button data-v="d"><img src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_d.jpg" alt=""><span>D. Sin aro</span></button>
+      <button data-v="b"><img src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_b.jpg" alt=""><span>E. Con mar</span></button>
+      <button data-v="c"><img src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_c.jpg" alt=""><span>F. Tipográfica</span></button>
+    </div>
+
+    <h2>Texto de la 1.ª publicación</h2>
+<pre id="t1" class="editable" contenteditable="plaintext-only" spellcheck="true">Bienvenidos al Instagram de Flores Montoya Asesores y Abogados.
+
+Desde nuestro despacho de Garrucha acompañamos a autónomos, empresas y familias del Levante almeriense con la asesoría fiscal y laboral, las herencias, las compraventas, las subvenciones y los trámites de la DGT.
+
+Estrenamos este perfil para estar un poco más cerca de vosotros. Gracias por seguirnos.
+
+📍 C/ Valdivia 2, Garrucha
+📞 644 32 14 69
+
+#Garrucha #Almeria #LevanteAlmeriense #AsesoriaAlmeria #AbogadosAlmeria #Asesoria #Abogados</pre>
+    <button class="copiar" data-from="t1">Copiar texto</button> <button class="copiar" data-restaurar="t1">Volver al original</button>
+
+    <h2>Historias de estos días</h2>
+    <p>Gordo de Navidad (vídeo de 19 segundos): martes 22-12, día del sorteo; cuánto se queda Hacienda si te toca. Verifactu: martes 29-12 (antes del 1 de enero; el 28 es el Día de los Inocentes), versión genérica (“se vuelve a aplazar”, sin fechas, a petición del despacho), la primera con la pegatina de “Encuesta” opcional. DGT parada (urgente, jueves 24-12): “Última hora” y después “¿Tenías un trámite pendiente?”. Feliz 2027: jueves 31-12, con el mismo estilo que la felicitación de Navidad del despacho.</p>
+    <div class="historias">
+      <a href="Historias/2026-12-22_Historia_Loteria_Gordo/historia.mp4" target="_blank"><img src="Historias/2026-12-22_Historia_Loteria_Gordo/portada.jpg" alt="Historia en vídeo del Gordo"><span>Gordo (vídeo)</span></a>
+      <a href="Historias/2026-12-29_Historias_Verifactu/historia_1.jpg" target="_blank"><img src="Historias/2026-12-29_Historias_Verifactu/historia_1.jpg" alt="Historia Verifactu 1"><span>Verifactu 1</span></a>
+      <a href="Historias/2026-12-29_Historias_Verifactu/historia_2.jpg" target="_blank"><img src="Historias/2026-12-29_Historias_Verifactu/historia_2.jpg" alt="Historia Verifactu 2"><span>Verifactu 2</span></a>
+      <a href="Historias/2026-12-24_Historias_DGT_Suspendida/historia_1.jpg" target="_blank"><img src="Historias/2026-12-24_Historias_DGT_Suspendida/historia_1.jpg" alt="Historia DGT 1"><span>DGT 1</span></a>
+      <a href="Historias/2026-12-24_Historias_DGT_Suspendida/historia_2.jpg" target="_blank"><img src="Historias/2026-12-24_Historias_DGT_Suspendida/historia_2.jpg" alt="Historia DGT 2"><span>DGT 2</span></a>
+      <a href="Historias/2026-12-31_Historia_Feliz_2027/historia.jpg" target="_blank"><img src="Historias/2026-12-31_Historia_Feliz_2027/historia.jpg" alt="Historia Feliz 2027"><span>Feliz 2027</span></a>
+    </div>
+    <p class="nota-fuente">Verifactu: Real Decreto-ley 43/2026 (BOE del 25-11-2026) lo lleva al 6 de octubre de 2028 para empresas y autónomos. DGT: comunicado del Consejo General de Colegios de Gestores Administrativos (24-12-2026), según instrucciones de la DGT: suspensión total de trámites, por internet y en persona, como mínimo hasta el 7-01-2027 incluido.</p>
+
+    <h2>Texto de la 2.ª publicación (carrusel)</h2>
+<pre id="t2" class="editable" contenteditable="plaintext-only" spellcheck="true">Somos Flores Montoya, asesores y abogados en Garrucha desde hace más de 30 años. Ayudamos a autónomos, empresas y familias del Levante almeriense con lo fiscal, lo laboral, las transferencias y trámites de la DGT, las herencias, las compraventas y las subvenciones.
+
+Por aquí iremos compartiendo información útil y novedades del despacho.
+
+¿Tienes una duda? Escríbenos por mensaje o llama al 644 32 14 69.
+📍 C/ Valdivia 2, Garrucha
+
+#Garrucha #Vera #Mojacar #LevanteAlmeriense #Almeria #Asesoria #Abogados #Autonomos #TramitesDGT</pre>
+    <button class="copiar" data-from="t2">Copiar texto</button> <button class="copiar" data-restaurar="t2">Volver al original</button>
+
+    <h2>3.ª publicación: carrusel “Tu cuota de autónomo en 2027”</h2>
+<pre id="t6" class="editable" contenteditable="plaintext-only" spellcheck="true">Ya es oficial: así queda la cuota de autónomos en 2027 👇
+
+📌 Se mantienen los mismos 15 tramos que en 2026. Pagas según tus rendimientos netos, es decir, lo que ingresas menos tus gastos.
+📈 Lo único que sube es la cotización del MEI, del 0,9 % al 1 %. La cuota más baja pasa de 205,88 € a 206,53 € al mes.
+🆕 La tarifa plana sigue en 80 € al mes el primer año para quien se da de alta por primera vez o lleva al menos dos años sin estarlo.
+
+¿Estás en el tramo que te corresponde? Lo revisamos contigo. 📞 644 32 14 69
+📍 C/ Valdivia 2, Garrucha
+
+#Autonomos #CuotaAutonomos #Autonomos2027 #TarifaPlana #AsesoriaFiscal #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t6">Copiar texto</button> <button class="copiar" data-restaurar="t6">Volver al original</button>
+    <p class="nota-fuente">Fuente: Real Decreto-ley 46/2026, de 15 de diciembre (BOE del 16-12-2026). Cuotas calculadas con la base mínima de cada tramo y un tipo del 31,60 %.</p>
+
+    <h2>4.ª publicación: reel “Salario mínimo 2027”</h2>
+    <p>Vídeo de 17 segundos con la cifra que cuenta de 1.221 a 1.286 €. Se le pone música desde Instagram.</p>
+<pre id="t7" class="editable" contenteditable="plaintext-only" spellcheck="true">El salario mínimo sube en 2027 💶
+
+📈 1.286 € al mes en 14 pagas, un 5,3 % más que en 2026 (65 € más al mes).
+🧾 Y si solo cobras el salario mínimo, desde enero tu nómina no lleva retención de IRPF.
+🏢 ¿Tienes empleados? Revisa las nóminas y los contratos antes de la primera nómina del año.
+
+Te llevamos las nóminas desde el despacho de Garrucha. Escríbenos “NÓMINAS” por mensaje o llama al 644 32 14 69.
+
+#SalarioMinimo #SMI2027 #Nominas #Laboral #AsesoriaLaboral #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t7">Copiar texto</button> <button class="copiar" data-restaurar="t7">Volver al original</button>
+    <p class="nota-fuente">Fuentes: Real Decreto 1013/2026 (BOE del 19-11-2026) y Real Decreto-ley 38/2026 (BOE del 18-11-2026), que sube la deducción del IRPF para que el salario mínimo no tribute.</p>
+
+    <h2>5.ª publicación: reel animado “¿Autónomo o SL?”</h2>
+    <p>Vídeo de 19 segundos, sin persona a cámara (corregido el 24-12-2026). Se publica como reel y se le pone música desde Instagram. Pulsa la miniatura con el triángulo para verlo.</p>
+<pre id="t4" class="editable" contenteditable="plaintext-only" spellcheck="true">¿Autónomo o SL? Es una de las preguntas que más nos hacen en el despacho.
+
+No mires lo que facturas, mira el beneficio que obtienes. Facturar más no siempre significa ganar más.
+
+📈 Como autónomo pagas IRPF por tramos: cuanto más beneficio, más porcentaje.
+🏢 Una SL paga el Impuesto sobre Sociedades. En 2027, las microempresas (cifra de negocios del año anterior inferior a 1 millón de euros y resto de requisitos legales) tributan al 17 % los primeros 50.000 € y al 20 % el resto.
+📌 Hay otros tipos: el 15 % para determinadas sociedades de nueva creación, el 22 % para las empresas de reducida dimensión (cifra de negocios entre 1 y 10 millones de euros) y el 25 % para las entidades patrimoniales y las empresas que superan los 10 millones.
+⚠️ La SL genera más gastos y obligaciones (constitución, contabilidad, cuentas anuales), y sacar el dinero de ella, como sueldo o dividendos, también tributa.
+
+Cada caso tiene sus números. Escríbenos “SL” por mensaje y los hacemos contigo, o llama al 644 32 14 69.
+
+#Autonomos #SociedadLimitada #ImpuestoSobreSociedades #AsesoriaFiscal #Garrucha #Vera #Mojacar #Almeria</pre>
+    <button class="copiar" data-from="t4">Copiar texto</button> <button class="copiar" data-restaurar="t4">Volver al original</button>
+    <p class="nota-fuente">Revisado con el despacho el 24-12-2026. Tipos comprobados en la Ley del Impuesto sobre Sociedades: artículo 29.1 (17 % y 20 % para microempresas, 15 % de nueva creación, 25 % general y entidades patrimoniales) y disposición transitoria 44.ª.3 (22 % para empresas de reducida dimensión en 2027). No se dan porcentajes de IRPF porque dependen de cada caso.</p>
+
+  </div>
+</div>
+<div class="visor" id="visor">
+  <img id="visorImg" src="publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_f.jpg" alt="Diseño de bienvenida en grande">
+  <div class="barra-visor">
+    <button data-mover="-1">Anterior</button>
+    <span id="visorTxt"></span>
+    <button data-mover="1">Siguiente</button>
+    <button class="prin" id="visorUsar">Ver en el perfil</button>
+    <button id="visorCerrar">Cerrar</button>
+
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[data-de]').forEach(d => d.textContent = document.getElementById(d.dataset.de).innerText);
+  document.querySelectorAll('.rejilla [data-post]').forEach(c => c.addEventListener('click', () => {
+    const m = document.getElementById('m' + c.dataset.post.slice(1)); m.classList.add('abierto'); const v = m.querySelector('video'); if (v) v.play().catch(() => {});
+  }));
+  document.querySelectorAll('[data-cerrar]').forEach(b => b.addEventListener('click', () => { b.closest('.modal').classList.remove('abierto'); document.querySelectorAll('.modal video').forEach(v => v.pause()); }));
+  [['car','puntos'],['car6','puntos6']].forEach(([c,p]) => { const car = document.getElementById(c), ps = document.querySelectorAll('#'+p+' i'); car.addEventListener('scroll', () => { const i = Math.round(car.scrollLeft / car.clientWidth); ps.forEach((x, k) => x.classList.toggle('on', k === i)); }); });
+  document.querySelectorAll('.copiar[data-from]').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById(b.dataset.from).innerText).then(() => {
+      const o = b.textContent; b.textContent = 'Copiado'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = o; b.classList.remove('ok'); }, 1400);
+    });
+  }));
+
+  const vers = [['f','A. Fondo del logo'],['e','B. Aro blanco'],['a','C. Aro amarillo'],['d','D. Sin aro'],['b','E. Con mar'],['c','F. Tipográfica']]; let vi = 0;
+  const visor = document.getElementById('visor');
+  function mostrar(i){ vi = (i+6)%6; document.getElementById('visorImg').src = 'publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_'+vers[vi][0]+'.jpg'; document.getElementById('visorTxt').textContent = vers[vi][1]; visor.classList.add('abierto'); }
+  document.querySelectorAll('.versiones button').forEach((b,i) => b.addEventListener('click', () => mostrar(i)));
+  document.querySelectorAll('[data-mover]').forEach(b => b.addEventListener('click', () => mostrar(vi + Number(b.dataset.mover))));
+  document.getElementById('visorCerrar').addEventListener('click', () => visor.classList.remove('abierto'));
+  visor.addEventListener('click', e => { if (e.target === visor) visor.classList.remove('abierto'); });
+  document.addEventListener('keydown', e => { if (!visor.classList.contains('abierto')) return; if (e.key==='Escape') visor.classList.remove('abierto'); if (e.key==='ArrowRight') mostrar(vi+1); if (e.key==='ArrowLeft') mostrar(vi-1); });
+  document.getElementById('visorUsar').addEventListener('click', () => {
+    const b = document.querySelectorAll('.versiones button')[vi];
+    document.querySelectorAll('.versiones button').forEach(x => x.classList.toggle('activa', x === b));
+    const src = 'publicaciones/Publicadas/2026-12-17_1_Bienvenida/bienvenida_' + vers[vi][0] + '.jpg';
+    document.getElementById('miniatura1').src = src; document.getElementById('grande1').src = src;
+    visor.classList.remove('abierto');
+  });
+
+  const ORIG = {}, CLAVE = 'fm-textos-jefe-v1';
+  const guardado = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+  document.querySelectorAll('pre.editable').forEach(pre => {
+    ORIG[pre.id] = pre.innerText;
+    if (guardado[pre.id]) pre.innerText = guardado[pre.id];
+    const pintar = () => document.querySelectorAll('[data-de="'+pre.id+'"]').forEach(d => d.textContent = pre.innerText);
+    pintar();
+    pre.addEventListener('input', () => { guardado[pre.id] = pre.innerText; localStorage.setItem(CLAVE, JSON.stringify(guardado)); pintar(); });
+  });
+  document.querySelectorAll('[data-restaurar]').forEach(b => b.addEventListener('click', () => {
+    const pre = document.getElementById(b.dataset.restaurar); pre.innerText = ORIG[pre.id];
+    delete guardado[pre.id]; localStorage.setItem(CLAVE, JSON.stringify(guardado));
+    document.querySelectorAll('[data-de="'+pre.id+'"]').forEach(d => d.textContent = pre.innerText);
+  }));
+  document.getElementById('descargar').addEventListener('click', () => {
+    const nombres = {t1:'1.ª publicación: bienvenida', t2:'2.ª publicación: presentación', t6:'3.ª publicación: cuota de autónomos 2027', t7:'4.ª publicación: reel salario mínimo 2027', t4:'5.ª publicación: reel ¿Autónomo o SL?'};
+    const txt = Object.keys(nombres).map(k => '== ' + nombres[k] + ' ==\n\n' + document.getElementById(k).innerText).join('\n\n\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/plain;charset=utf-8'})); a.download = 'Textos_publicaciones_Flores_Montoya.txt'; a.click();
+  });
+</script>
+</body>
+</html>
