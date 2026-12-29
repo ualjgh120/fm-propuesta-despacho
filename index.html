@@ -86,6 +86,11 @@
   pre.editable { cursor:text; }
   pre.editable:focus { outline:2px solid #2A5183; outline-offset:2px; background:#fff; }
   .aviso-editar { background:#e8f0fb; padding:10px 14px; font-size:14px; margin:10px 0 0; }
+  .descargas { padding:10px 12px 14px; border-top:1px solid #eef0f3; }
+  .descargas b { display:block; font-size:13px; color:#16304f; margin-bottom:6px; }
+  .descargas button { font:inherit; font-size:13px; font-weight:700; background:#ffc928; color:#16304f; border:0; border-radius:8px; padding:8px 12px; margin:0 6px 6px 0; cursor:pointer; }
+  .descargas button.sec { background:#eef2f7; }
+  .descargas small { display:block; font-size:12px; color:#5b6779; min-height:15px; }
 </style>
 </head>
 <body>
@@ -257,15 +262,15 @@ Por aquí iremos compartiendo información útil y novedades del despacho.
     <p>Vídeo de 17 segundos con la cifra que cuenta de 1.221 a 1.286 €. Se le pone música desde Instagram.</p>
 <pre id="t7" class="editable" contenteditable="plaintext-only" spellcheck="true">El salario mínimo sube en 2027 💶
 
-📈 1.286 € al mes en 14 pagas, un 5,3 % más que en 2026 (65 € más al mes).
-🧾 Y si solo cobras el salario mínimo, desde enero tu nómina no lleva retención de IRPF.
+📈 1.286 € brutos al mes en 14 pagas, un 5,3 % más que en 2026 (65 € más al mes).
+🗓️ En 12 pagas: 1.500,33 € brutos al mes (75,83 € más al mes).
 🏢 ¿Tienes empleados? Revisa las nóminas y los contratos antes de la primera nómina del año.
 
 Te llevamos las nóminas desde el despacho de Garrucha. Escríbenos “NÓMINAS” por mensaje o llama al 644 32 14 69.
 
 #SalarioMinimo #SMI2027 #Nominas #Laboral #AsesoriaLaboral #Garrucha #Vera #Mojacar #Almeria</pre>
     <button class="copiar" data-from="t7">Copiar texto</button> <button class="copiar" data-restaurar="t7">Volver al original</button>
-    <p class="nota-fuente">Fuentes: Real Decreto 1013/2026 (BOE del 19-11-2026) y Real Decreto-ley 38/2026 (BOE del 18-11-2026), que sube la deducción del IRPF para que el salario mínimo no tribute.</p>
+    <p class="nota-fuente">Fuente: Real Decreto 1013/2026 (BOE del 19-11-2026): 18.004 € al año (1.286 € en 14 pagas o 1.500,33 € en 12). Quitada la escena de la retención del IRPF a petición del despacho (29-12-2026).</p>
 
     <h2>5.ª publicación: reel animado “¿Autónomo o SL?”</h2>
     <p>Vídeo de 19 segundos, sin persona a cámara (corregido el 24-12-2026). Se publica como reel y se le pone música desde Instagram. Pulsa la miniatura con el triángulo para verlo.</p>
@@ -423,6 +428,53 @@ Por eso, por el IRPF, una subida de sueldo no hace que acabes cobrando menos en 
     const nombres = {t1:'1.ª publicación: bienvenida', t2:'2.ª publicación: presentación', t6:'3.ª publicación: cuota de autónomos 2027', t7:'4.ª publicación: reel salario mínimo 2027', t4:'5.ª publicación: reel ¿Autónomo o SL?', t8:'6.ª publicación: plazos de enero', t11:'7.ª publicación: reel IRPF por tramos'};
     const txt = Object.keys(nombres).map(k => '== ' + nombres[k] + ' ==\n\n' + document.getElementById(k).innerText).join('\n\n\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'text/plain;charset=utf-8'})); a.download = 'Textos_publicaciones_Flores_Montoya.txt'; a.click();
+  });
+
+  // ---- descargar para subir a Instagram: archivos al tamaño exacto de Instagram + texto copiado ----
+  const esMovil = /iPhone|iPad|Android/i.test(navigator.userAgent);
+  const listos = {};   // archivos ya descargados, por botón (en el móvil, compartir necesita un segundo toque)
+  async function prepara(urls, nombres) {
+    return Promise.all(urls.map(async (u, i) => { const b = await (await fetch(u)).blob(); return new File([b], nombres[i], { type: b.type || (u.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg') }); }));
+  }
+  function copiaTexto(modal) {
+    const sp = modal.querySelector('.pie [data-de]'); if (!sp) return Promise.resolve(false);
+    const pre = document.getElementById(sp.dataset.de); const t = pre ? pre.innerText : sp.textContent;
+    return navigator.clipboard.writeText(t).then(() => true, () => false);
+  }
+  async function descargar(btn, modal, urls, nombres) {
+    const aviso = btn.parentNode.querySelector('small'); const k = urls.join('|');
+    try {
+      if (!listos[k]) { aviso.textContent = 'Preparando ' + urls.length + (urls.length > 1 ? ' archivos…' : ' archivo…'); listos[k] = await prepara(urls, nombres); }
+      const files = listos[k], copiado = await copiaTexto(modal);
+      const txtCopia = copiado ? ' El texto de la publicación está copiado: pégalo al subirla.' : '';
+      if (esMovil && navigator.canShare && navigator.canShare({ files })) {
+        try { await navigator.share({ files }); aviso.textContent = 'Listo.' + txtCopia; }
+        catch (e) { aviso.textContent = e.name === 'AbortError' ? 'Cancelado.' : 'Ya está preparado: vuelve a tocar el botón para guardarlo en Fotos.'; }
+      } else {
+        files.forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 400));
+        aviso.textContent = 'Descargado en la carpeta Descargas.' + txtCopia;
+      }
+    } catch (e) { aviso.textContent = 'No se ha podido descargar. Prueba otra vez.'; }
+  }
+  document.querySelectorAll('.modal').forEach(modal => {
+    const imgs = [...modal.querySelectorAll('.car img')].map(i => i.getAttribute('src'));
+    const video = modal.querySelector('video');
+    const pie = modal.querySelector('.pie'); if (!pie || (!imgs.length && !video)) return;
+    const caja = document.createElement('div'); caja.className = 'descargas';
+    const boton = (txt, urls, nombres, sec) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (sec) b.className = 'sec'; b.onclick = () => descargar(b, modal, urls, nombres); caja.appendChild(b); };
+    caja.innerHTML = '<b>Para subirla a Instagram</b>';
+    if (imgs.length) {
+      const carpeta = imgs[0].split('/').slice(-2, -1)[0];
+      boton(imgs.length > 1 ? 'Descargar las ' + imgs.length + ' imágenes' : 'Descargar la imagen', imgs, imgs.map((u, i) => carpeta + '_' + (i + 1) + '.jpg'));
+    } else {
+      const src = video.getAttribute('src'), dir = src.slice(0, src.lastIndexOf('/') + 1), carpeta = dir.split('/').slice(-2, -1)[0];
+      boton('Vídeo sin voz', [src], [carpeta + '_sin_voz.mp4']);
+      boton('Con voz de Álvaro', [dir + 'reel_voz_alvaro.mp4'], [carpeta + '_voz_alvaro.mp4']);
+      boton('Con voz de Ximena', [dir + 'reel_voz_ximena.mp4'], [carpeta + '_voz_ximena.mp4']);
+      boton('Portada', [dir + 'portada.jpg'], [carpeta + '_portada.jpg'], true);
+    }
+    caja.insertAdjacentHTML('beforeend', '<small>Se descarga al tamaño exacto de Instagram y se copia el texto de la publicación.</small>');
+    pie.after(caja);
   });
 </script>
 </body>
